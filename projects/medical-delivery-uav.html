@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/svg+xml" href="../assets/img/logo.svg"/>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TDI Challenge Medical Delivery UAV | Shabaa Alam</title>
+  <meta name="description" content="Designed, built and tested a quadcopter that drops supplies to people stranded in hard-to-reach places, from research and sizing calculations through to crash, load and drop testing."/>
+  <link rel="stylesheet" href="../style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'"/>
+</head>
+
+<body class="detail-body">
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <a href="../index.html#about" class="brand-link">
+        <img src="../assets/img/logo.svg" alt="SA Logo" class="nav-logo"/>
+        <span>Shabaa Alam</span>
+      </a>
+    </div>
+    <ul class="nav-links">
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../index.html#extracurricular">Extracurricular</a></li>
+      <li><a href="../index.html#academic">Academic</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main class="detail-page">
+    <a class="back-link" href="../index.html#extracurricular"><i class="fa-solid fa-arrow-left"></i> Back to Extracurricular & Team Projects</a>
+
+    <header class="detail-hero">
+      <span class="badge solo inline">Solo Project</span>
+      <h1>TDI Challenge Medical Delivery UAV</h1>
+      <p class="detail-role">Designer &amp; Builder (individual project)</p>
+      <p class="detail-summary">Designed, built and tested a quadcopter that drops supplies to people stranded in hard-to-reach places, from research and sizing calculations through to crash, load and drop testing.</p>
+      <div class="detail-meta">
+          <div class="meta-item"><span class="meta-label">When</span><span class="meta-value">2024</span></div>
+          <div class="meta-item"><span class="meta-label">Context</span><span class="meta-value">A-level Product Design project, entered in the TDI Challenge</span></div>
+          <div class="meta-item"><span class="meta-label">Client</span><span class="meta-value">School Combined Cadet Force</span></div>
+      </div>
+    </header>
+
+      <div class="detail-gallery" data-images='[&quot;../assets/img/MedicalDrone.jpg&quot;]' data-captions='[&quot;Finished delivery drone&quot;]'>
+        <div class="detail-stage">
+          <img src="../assets/img/MedicalDrone.jpg" alt="Finished delivery drone" onclick="openLightbox(this)"/>
+        </div>
+        <p class="detail-caption">Finished delivery drone</p>
+      </div>
+      <figure class="detail-video">
+        <video controls preload="metadata" src="../assets/img/MedicalDrone.mp4"></video>
+        <figcaption>Flight and dropping-mechanism video</figcaption>
+      </figure>
+
+    <div class="detail-layout">
+      <article class="detail-article">
+        <section class="detail-section">
+          <h2>Brief</h2>
+          <p>The brief was a drone that delivers survival supplies to someone stranded somewhere a car can't reach, and helps a search team find them. My client was my school's Combined Cadet Force, who could use it in search-and-rescue field exercises. The specification asked for stable hovering, a payload of at least 1 kg (enough rations for one person for a day) and a drone that people on the ground could spot and recognise. I built it as my A-level Product Design project and also entered it in the TDI Challenge.</p>
+        </section>
+        <section class="detail-section">
+          <h2>Sizing it</h2>
+          <ul>
+<li><strong>Payload.</strong> A UK ration pack weighs 1.78 kg and holds about 4000 kcal, so 1 kg covers an adult's daily intake of about 2000 kcal. That set the 1 kg payload target.</li>
+<li><strong>Size.</strong> I scaled thrust with propeller disc area from a 1.6 m heavy-lift drone carrying 10 kg, which gave a frame about 0.35 m across for a 1 kg payload.</li>
+<li><strong>Arms.</strong> With each motor giving at least 0.3 kg of thrust on a 0.15 m arm, the arm root sees about 0.45 N·m. I designed the arms for 1.0 N·m, over twice that.</li>
+</ul>
+        </section>
+        <section class="detail-section">
+          <h2>Build</h2>
+          <ul>
+<li>A 3D-printed frame whose front and rear arm pairs bolt to the body, so a broken part can be swapped on its own.</li>
+<li>A servo-driven jaw mechanism underneath that opens to drop the payload, set up as its own channel on the ELRS radio.</li>
+<li>Flight controller set up in Betaflight Configurator, where I checked the gyroscope feedback and motor spin directions. I found the centre of mass by hanging the frame from string at several points.</li>
+<li>The battery was meant to sit underneath, but the dropping mechanism needed that space, so I moved it onto the top of the body. A HIPS shell covers the electronics.</li>
+</ul>
+        </section>
+        <section class="detail-section">
+          <h2>Testing</h2>
+          <ul>
+<li><strong>Arm load test.</strong> I clamped an arm in a vice, hung slotted masses at the motor position and measured tip deflection with digital callipers.</li>
+<li><strong>Crash test.</strong> I tethered the drone to a vice so it swung like a pendulum into the bench side-on, simulating a loss of control. Nothing was damaged.</li>
+<li><strong>A real crash.</strong> During a balance test the drone crashed and broke an arm. Because the frame bolts together, I only had to replace that one arm.</li>
+<li><strong>Drop test.</strong> The jaws released the box, but it didn't land flat because it wasn't centred between them.</li>
+<li><strong>Recognition survey.</strong> Everyone I showed it to identified it as a drone, but only 23% could tell it was meant to drop supplies.</li>
+</ul>
+        </section>
+        <section class="detail-section">
+          <h2>Evaluation</h2>
+          <p>The flying mass came out at about 0.76 kg and the motor spacing at 0.3 m rather than the 0.35 m I had estimated. By the same scaling, that supports a payload above 0.8 kg but short of the 1 kg target. The parts cost £204.26, or £144.26 without the radio transmitter. To improve it I would print the frame in nylon or carbon-fibre filament to cut weight, fit propeller guards, and add high-visibility tape and "AID" decals so people can tell what it's for.</p>
+        </section>
+      </article>
+
+      <aside class="detail-aside">
+        <h3>At a glance</h3>
+        <div class="facts">
+          <div class="fact"><span class="fact-label">Flying mass</span><span class="fact-value">≈ 0.76 kg</span></div>
+          <div class="fact"><span class="fact-label">Motor spacing</span><span class="fact-value">0.3 m</span></div>
+          <div class="fact"><span class="fact-label">Estimated payload</span><span class="fact-value">&gt; 0.8 kg</span></div>
+          <div class="fact"><span class="fact-label">Parts cost</span><span class="fact-value">£204</span></div>
+        </div>
+        <h3>Skills &amp; tools</h3>
+        <div class="tags">
+          <span class="tag">UAV Systems</span>
+          <span class="tag">3D Printing</span>
+          <span class="tag">Betaflight</span>
+          <span class="tag">Prototyping</span>
+          <span class="tag">Structural Testing</span>
+          <span class="tag">Design Specification</span>
+        </div>
+      </aside>
+    </div>
+
+    <nav class="detail-pager">
+      <a class="pager-link prev" href="formula-student-seat.html"><i class="fa-solid fa-arrow-left"></i> <span><small>Previous project</small>Imperial Formula Racing (Formula Student)</span></a>
+      <a class="pager-link next" href="paparazzi-rover.html"><span><small>Next project</small>EDT Industrial Cadets Paparazzi Rover</span> <i class="fa-solid fa-arrow-right"></i></a>
+    </nav>
+  </main>
+
+  <footer class="detail-footer">
+    <p><a href="../index.html#contact">Get in touch</a> · <a href="../Shabaa_Alam_CV.pdf" target="_blank">Download CV</a></p>
+    <p class="footer-bottom-text">© Shabaa Alam · MEng Aeronautical Engineering, Imperial College London</p>
+  </footer>
+
+  <!-- FULLSCREEN LIGHTBOX MODAL -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <span class="lightbox-close">&times;</span>
+    <img class="lightbox-content" id="lightbox-img" alt="Full Image Preview" />
+    <div id="lightbox-caption"></div>
+  </div>
+
+  <script src="../script.js"></script>
+</body>
+</html>

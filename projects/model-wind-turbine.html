@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/svg+xml" href="../assets/img/logo.svg"/>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Model Wind Turbine Blade Structures | Shabaa Alam</title>
+  <meta name="description" content="Turned blade-element aerodynamic loads into shear force, bending moment and centrifugal stress along a model turbine blade in MATLAB, and helped design and manufacture the blades."/>
+  <link rel="stylesheet" href="../style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'"/>
+</head>
+
+<body class="detail-body">
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <a href="../index.html#about" class="brand-link">
+        <img src="../assets/img/logo.svg" alt="SA Logo" class="nav-logo"/>
+        <span>Shabaa Alam</span>
+      </a>
+    </div>
+    <ul class="nav-links">
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../index.html#extracurricular">Extracurricular</a></li>
+      <li><a href="../index.html#academic">Academic</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main class="detail-page">
+    <a class="back-link" href="../index.html#academic"><i class="fa-solid fa-arrow-left"></i> Back to Notable Academic Projects</a>
+
+    <header class="detail-hero">
+      <span class="badge academic inline">1st Year Final</span>
+      <h1>Model Wind Turbine Blade Structures</h1>
+      <p class="detail-role">Structures Team Engineer</p>
+      <p class="detail-summary">Turned blade-element aerodynamic loads into shear force, bending moment and centrifugal stress along a model turbine blade in MATLAB, and helped design and manufacture the blades.</p>
+      <div class="detail-meta">
+          <div class="meta-item"><span class="meta-label">When</span><span class="meta-value">Spring–Summer 2025</span></div>
+          <div class="meta-item"><span class="meta-label">Module</span><span class="meta-value">Design, Make &amp; Test (Year 1)</span></div>
+          <div class="meta-item"><span class="meta-label">Team</span><span class="meta-value">DMT Group 17</span></div>
+      </div>
+    </header>
+
+      <div class="detail-gallery" data-images='[&quot;../assets/img/WindTurbine_1.jpg&quot;, &quot;../assets/img/WindTurbine_2.png&quot;, &quot;../assets/img/WindTurbine_3bendingmoment.png&quot;, &quot;../assets/img/WindTurbine_3stress.png&quot;]' data-captions='[&quot;Turbine rig&quot;, &quot;Turbine assembly&quot;, &quot;Bending moment along the blade&quot;, &quot;Stress analysis&quot;]'>
+        <div class="detail-stage">
+          <img src="../assets/img/WindTurbine_1.jpg" alt="Turbine rig" onclick="openLightbox(this)"/>
+          <button class="nav-arrow left-arrow" onclick="cycleImage(event, this, -1)" aria-label="Previous image"><i class="fa-solid fa-chevron-left"></i></button>
+          <button class="nav-arrow right-arrow" onclick="cycleImage(event, this, 1)" aria-label="Next image"><i class="fa-solid fa-chevron-right"></i></button>
+          <div class="media-indicator">1/4</div>
+        </div>
+        <p class="detail-caption">Turbine rig</p>
+        <div class="detail-thumbs">
+          <button class="thumb active" onclick="showImage(this, 0)" aria-label="Turbine rig"><img src="../assets/img/WindTurbine_1.jpg" alt=""/></button>
+          <button class="thumb" onclick="showImage(this, 1)" aria-label="Turbine assembly"><img src="../assets/img/WindTurbine_2.png" alt=""/></button>
+          <button class="thumb" onclick="showImage(this, 2)" aria-label="Bending moment along the blade"><img src="../assets/img/WindTurbine_3bendingmoment.png" alt=""/></button>
+          <button class="thumb" onclick="showImage(this, 3)" aria-label="Stress analysis"><img src="../assets/img/WindTurbine_3stress.png" alt=""/></button>
+        </div>
+      </div>
+
+    <div class="detail-layout">
+      <article class="detail-article">
+        <section class="detail-section">
+          <h2>Overview</h2>
+          <p>The first-year Design, Make & Test project asked each group to design, build and wind-tunnel test a small horizontal-axis wind turbine. Our rotor had two blades with a 0.25 m radius, designed for 10 m/s at a tip speed ratio of 5, with an SG6040 section at the root blending through a transition region into SG6043 outboard. I worked in the structures team, responsible for the blades' manufacture and structural analysis.</p>
+        </section>
+        <section class="detail-section">
+          <h2>Structural analysis</h2>
+          <p>I wrote a MATLAB code that takes the blade-element momentum (BEM) results and works along the blade from tip to root:</p>
+<ul>
+<li>axial and tangential aerodynamic force per unit length along the span,</li>
+<li>shear forces and bending moments in both directions, by numerically integrating inwards from the tip,</li>
+<li>the root moment of each element, carried from one element to the next,</li>
+<li>section properties of every aerofoil slice, rotated to the local twist, to get the centrifugal force distribution and the bending stresses.</li>
+</ul>
+<p>The centrifugal force builds up towards the root, so the largest load ends up at the blade root joint. I also used Abaqus for finite element stress analysis to guide the design.</p>
+        </section>
+        <section class="detail-section">
+          <h2>Manufacture</h2>
+          <p>I modelled and 3D-printed a series of dovetail root-joint test pieces to find a fit that would hold the blade in the hub. The group's final blade, in the May 2025 drawing pack, used laser-cut plywood aerofoil sections on a carbon-fibre spar, bonded with epoxy and wood glue.</p>
+        </section>
+      </article>
+
+      <aside class="detail-aside">
+        <h3>At a glance</h3>
+        <div class="facts">
+          <div class="fact"><span class="fact-label">Rotor radius</span><span class="fact-value">0.25 m, two blades</span></div>
+          <div class="fact"><span class="fact-label">Design point</span><span class="fact-value">10 m/s, tip speed ratio 5</span></div>
+          <div class="fact"><span class="fact-label">Aerofoils</span><span class="fact-value">SG6040 root, SG6043 outboard</span></div>
+          <div class="fact"><span class="fact-label">Blade build</span><span class="fact-value">Plywood sections, CFRP spar</span></div>
+        </div>
+        <h3>Skills &amp; tools</h3>
+        <div class="tags">
+          <span class="tag">MATLAB</span>
+          <span class="tag">Blade Element Momentum</span>
+          <span class="tag">Structural Analysis</span>
+          <span class="tag">Abaqus FEA</span>
+          <span class="tag">SolidWorks</span>
+          <span class="tag">Composites</span>
+        </div>
+      </aside>
+    </div>
+
+    <nav class="detail-pager">
+      <a class="pager-link prev" href="aircraft-autopilot.html"><i class="fa-solid fa-arrow-left"></i> <span><small>Previous project</small>Simulink Aircraft Autopilot</span></a>
+      <a class="pager-link next" href="airfoil-streamline-panel-code.html"><span><small>Next project</small>MATLAB Airfoil Streamline Generator</span> <i class="fa-solid fa-arrow-right"></i></a>
+    </nav>
+  </main>
+
+  <footer class="detail-footer">
+    <p><a href="../index.html#contact">Get in touch</a> · <a href="../Shabaa_Alam_CV.pdf" target="_blank">Download CV</a></p>
+    <p class="footer-bottom-text">© Shabaa Alam · MEng Aeronautical Engineering, Imperial College London</p>
+  </footer>
+
+  <!-- FULLSCREEN LIGHTBOX MODAL -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <span class="lightbox-close">&times;</span>
+    <img class="lightbox-content" id="lightbox-img" alt="Full Image Preview" />
+    <div id="lightbox-caption"></div>
+  </div>
+
+  <script src="../script.js"></script>
+</body>
+</html>

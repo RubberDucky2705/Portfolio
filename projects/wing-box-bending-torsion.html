@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/svg+xml" href="../assets/img/logo.svg"/>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Wing Box Bending–Torsion Test | Shabaa Alam</title>
+  <meta name="description" content="Load-tested a two-cell aluminium wing box with strain-gauge rosettes and compared the measured shear strains with thin-walled section theory and a scripted Abaqus shell model."/>
+  <link rel="stylesheet" href="../style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'"/>
+</head>
+
+<body class="detail-body">
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <a href="../index.html#about" class="brand-link">
+        <img src="../assets/img/logo.svg" alt="SA Logo" class="nav-logo"/>
+        <span>Shabaa Alam</span>
+      </a>
+    </div>
+    <ul class="nav-links">
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../index.html#extracurricular">Extracurricular</a></li>
+      <li><a href="../index.html#academic">Academic</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main class="detail-page">
+    <a class="back-link" href="../index.html#academic"><i class="fa-solid fa-arrow-left"></i> Back to Notable Academic Projects</a>
+
+    <header class="detail-hero">
+      <span class="badge academic inline">3rd Year Lab</span>
+      <h1>Wing Box Bending–Torsion Test</h1>
+      <p class="detail-role">Structural Test &amp; Analysis (Structures 3)</p>
+      <p class="detail-summary">Load-tested a two-cell aluminium wing box with strain-gauge rosettes and compared the measured shear strains with thin-walled section theory and a scripted Abaqus shell model.</p>
+      <div class="detail-meta">
+          <div class="meta-item"><span class="meta-label">When</span><span class="meta-value">November 2026</span></div>
+          <div class="meta-item"><span class="meta-label">Module</span><span class="meta-value">Structures 3, Imperial College London</span></div>
+          <div class="meta-item"><span class="meta-label">Type</span><span class="meta-value">Laboratory + analysis</span></div>
+      </div>
+    </header>
+
+      <div class="detail-gallery" data-images='[&quot;../assets/img/WingBox_Rig.jpg&quot;, &quot;../assets/img/WingBox_1.png&quot;, &quot;../assets/img/WingBox_2.png&quot;, &quot;../assets/img/WingBox_3.png&quot;]' data-captions='[&quot;Wing box test rig&quot;, &quot;Strain-gauge test vs theory vs FE&quot;, &quot;Two-cell shear flow map&quot;, &quot;FE mesh convergence&quot;]'>
+        <div class="detail-stage">
+          <img src="../assets/img/WingBox_Rig.jpg" alt="Wing box test rig" onclick="openLightbox(this)"/>
+          <button class="nav-arrow left-arrow" onclick="cycleImage(event, this, -1)" aria-label="Previous image"><i class="fa-solid fa-chevron-left"></i></button>
+          <button class="nav-arrow right-arrow" onclick="cycleImage(event, this, 1)" aria-label="Next image"><i class="fa-solid fa-chevron-right"></i></button>
+          <div class="media-indicator">1/4</div>
+        </div>
+        <p class="detail-caption">Wing box test rig</p>
+        <div class="detail-thumbs">
+          <button class="thumb active" onclick="showImage(this, 0)" aria-label="Wing box test rig"><img src="../assets/img/WingBox_Rig.jpg" alt=""/></button>
+          <button class="thumb" onclick="showImage(this, 1)" aria-label="Strain-gauge test vs theory vs FE"><img src="../assets/img/WingBox_1.png" alt=""/></button>
+          <button class="thumb" onclick="showImage(this, 2)" aria-label="Two-cell shear flow map"><img src="../assets/img/WingBox_2.png" alt=""/></button>
+          <button class="thumb" onclick="showImage(this, 3)" aria-label="FE mesh convergence"><img src="../assets/img/WingBox_3.png" alt=""/></button>
+        </div>
+      </div>
+
+    <div class="detail-layout">
+      <article class="detail-article">
+        <section class="detail-section">
+          <h2>Overview</h2>
+          <p>A real wing has to carry bending and torsion at the same time, and a closed multi-cell box is how it does it. In this lab we loaded a two-cell aluminium wing box section and measured shear strain with rosette strain gauges on the front spar web and on the upper and lower skins. I then predicted the same strains two ways, by hand with thin-walled section theory and with a finite element model, and compared all three.</p>
+        </section>
+        <section class="detail-section">
+          <h2>Method</h2>
+          <ul>
+<li><strong>Test.</strong> We loaded the box in steps at the front spar and then at the rear spar, logging every gauge while loading and unloading.</li>
+<li><strong>Isolating torsion.</strong> Taking the rear-spar case minus the front-spar case cancels the bending and leaves pure torque, so the test, theory and FE can all be compared as shear strain against applied torque.</li>
+<li><strong>Theory.</strong> Shear flows in the two cells came from closed-section torsion theory, with the cells sharing the twist rate.</li>
+<li><strong>Finite elements.</strong> I built an Abaqus shell model and drove it from a Python script, so each mesh size (10, 5 and 3 mm) could be rerun automatically and checked for convergence. As a self-check, the FE rear-minus-front result matched the pure-torque case to within 0.24%.</li>
+</ul>
+        </section>
+        <section class="detail-section">
+          <h2>Results</h2>
+          <p>At the top load of 50 lbf (67.8 N·m of torque), the skin gauges read 65 to 73 µε, against 61.8 µε from theory and 56.4 µε from the FE model. The test sat a little above both predictions and the two skins agreed with each other. The front-web gauges followed the predictions up to about 40 N·m, then fell to around 2 µε while theory and FE predicted 7 to 10 µε. That gap is the part of the test the models don't explain.</p>
+        </section>
+        <section class="detail-section">
+          <h2>What I took from it</h2>
+          <p>Scripting the FE model made the mesh study cheap enough to do properly, and differencing the two load cases turned a messy combined load into a clean comparison. The web result is a reminder that a gauge reading near zero needs checking against the rig before you trust either the gauge or the model.</p>
+        </section>
+      </article>
+
+      <aside class="detail-aside">
+        <h3>At a glance</h3>
+        <div class="facts">
+          <div class="fact"><span class="fact-label">Max load</span><span class="fact-value">50 lbf (67.8 N·m torque)</span></div>
+          <div class="fact"><span class="fact-label">Skin, test</span><span class="fact-value">65–73 µε</span></div>
+          <div class="fact"><span class="fact-label">Skin, theory</span><span class="fact-value">61.8 µε</span></div>
+          <div class="fact"><span class="fact-label">Skin, FE</span><span class="fact-value">56.4 µε</span></div>
+        </div>
+        <h3>Skills &amp; tools</h3>
+        <div class="tags">
+          <span class="tag">Strain Gauges</span>
+          <span class="tag">Abaqus FEA</span>
+          <span class="tag">Python Scripting</span>
+          <span class="tag">Thin-Walled Structures</span>
+          <span class="tag">MATLAB</span>
+          <span class="tag">Mesh Convergence</span>
+        </div>
+      </aside>
+    </div>
+
+    <nav class="detail-pager">
+      <a class="pager-link prev" href="paparazzi-rover.html"><i class="fa-solid fa-arrow-left"></i> <span><small>Previous project</small>EDT Industrial Cadets Paparazzi Rover</span></a>
+      <a class="pager-link next" href="swept-wing-wind-tunnel.html"><span><small>Next project</small>Swept Wing Wind Tunnel &amp; Panel Method</span> <i class="fa-solid fa-arrow-right"></i></a>
+    </nav>
+  </main>
+
+  <footer class="detail-footer">
+    <p><a href="../index.html#contact">Get in touch</a> · <a href="../Shabaa_Alam_CV.pdf" target="_blank">Download CV</a></p>
+    <p class="footer-bottom-text">© Shabaa Alam · MEng Aeronautical Engineering, Imperial College London</p>
+  </footer>
+
+  <!-- FULLSCREEN LIGHTBOX MODAL -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <span class="lightbox-close">&times;</span>
+    <img class="lightbox-content" id="lightbox-img" alt="Full Image Preview" />
+    <div id="lightbox-caption"></div>
+  </div>
+
+  <script src="../script.js"></script>
+</body>
+</html>
