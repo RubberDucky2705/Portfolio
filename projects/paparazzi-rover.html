@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/svg+xml" href="../assets/img/logo.svg"/>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EDT Industrial Cadets Paparazzi Rover | Shabaa Alam</title>
+  <meta name="description" content="Led a team of six building a remote-controlled reconnaissance rover for a brief set by Leonardo, with double-wishbone suspension, 3D-printed ball joints and a camera on a scissor lift."/>
+  <link rel="stylesheet" href="../style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'"/>
+</head>
+
+<body class="detail-body">
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <a href="../index.html#about" class="brand-link">
+        <img src="../assets/img/logo.svg" alt="SA Logo" class="nav-logo"/>
+        <span>Shabaa Alam</span>
+      </a>
+    </div>
+    <ul class="nav-links">
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../index.html#extracurricular">Extracurricular</a></li>
+      <li><a href="../index.html#academic">Academic</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main class="detail-page">
+    <a class="back-link" href="../index.html#extracurricular"><i class="fa-solid fa-arrow-left"></i> Back to Extracurricular & Team Projects</a>
+
+    <header class="detail-hero">
+      <span class="badge team inline">Team Project</span>
+      <h1>EDT Industrial Cadets Paparazzi Rover</h1>
+      <p class="detail-role">Team Leader (Project Manager &amp; Chief Engineer)</p>
+      <p class="detail-summary">Led a team of six building a remote-controlled reconnaissance rover for a brief set by Leonardo, with double-wishbone suspension, 3D-printed ball joints and a camera on a scissor lift.</p>
+      <div class="detail-meta">
+          <div class="meta-item"><span class="meta-label">When</span><span class="meta-value">2022 – 2023</span></div>
+          <div class="meta-item"><span class="meta-label">Team</span><span class="meta-value">Six students, Westcliff High School for Boys</span></div>
+          <div class="meta-item"><span class="meta-label">Brief</span><span class="meta-value">Leonardo, via EDT Industrial Cadets</span></div>
+      </div>
+    </header>
+
+      <div class="detail-gallery" data-images='[&quot;../assets/img/PaparazziRover.jpg&quot;, &quot;../assets/img/ProjectOTYAward.jpg&quot;]' data-captions='[&quot;Rover suspension and chassis&quot;, &quot;EDT Project of the Year award&quot;]'>
+        <div class="detail-stage">
+          <img src="../assets/img/PaparazziRover.jpg" alt="Rover suspension and chassis" onclick="openLightbox(this)"/>
+          <button class="nav-arrow left-arrow" onclick="cycleImage(event, this, -1)" aria-label="Previous image"><i class="fa-solid fa-chevron-left"></i></button>
+          <button class="nav-arrow right-arrow" onclick="cycleImage(event, this, 1)" aria-label="Next image"><i class="fa-solid fa-chevron-right"></i></button>
+          <div class="media-indicator">1/2</div>
+        </div>
+        <p class="detail-caption">Rover suspension and chassis</p>
+        <div class="detail-thumbs">
+          <button class="thumb active" onclick="showImage(this, 0)" aria-label="Rover suspension and chassis"><img src="../assets/img/PaparazziRover.jpg" alt=""/></button>
+          <button class="thumb" onclick="showImage(this, 1)" aria-label="EDT Project of the Year award"><img src="../assets/img/ProjectOTYAward.jpg" alt=""/></button>
+        </div>
+      </div>
+
+    <div class="detail-layout">
+      <article class="detail-article">
+        <section class="detail-section">
+          <h2>The brief</h2>
+          <p>Leonardo asked for a "paparazzi droid": a land or air vehicle that moves around a target, takes pictures from different viewpoints, stores them with metadata such as viewpoint, date and time, and makes as much use of a Raspberry Pi as possible. We ruled out a drone because propeller noise gives it away and it has no cover, and built a wheeled rover instead, aimed at military reconnaissance.</p>
+        </section>
+        <section class="detail-section">
+          <h2>My role</h2>
+          <p>I led the team as project manager and chief engineer. I planned the work across a coding sub-team and a mechanics sub-team with my deputy, and was responsible for building the parts that let the whole system work together. Roles overlapped, and everyone worked on most parts of the project.</p>
+        </section>
+        <section class="detail-section">
+          <h2>Mechanical design</h2>
+          <ul>
+<li><strong>Suspension.</strong> Independent double-wishbone suspension in a push-rod layout, chosen over a MacPherson strut for better wheel control when turning and over pull-rod to keep ground clearance on rough ground.</li>
+<li><strong>Steering.</strong> A bell-crank mechanism giving 40° of lock, starting from parallel geometry because the rover has to work on both dirt and tarmac.</li>
+<li><strong>3D-printed ball joints.</strong> Test prints with ball-to-socket gaps from 0.1 to 0.5 mm showed 0.2 mm gave smooth travel with almost no wobble on our printer. Growing the ball from 6 mm to 10 mm made the joints much smoother and stronger.</li>
+<li><strong>Wishbones, five iterations.</strong> The fourth version screwed straight into the PLA balls, but the stored energy in the compressed springs stripped the threads after one compression. The fifth version passes an M3 screw right through the ball and wheel knuckle into a nyloc nut.</li>
+<li><strong>Chassis.</strong> We started with 1 mm stainless steel (328 g) and moved to acrylic when we needed more area for the components.</li>
+<li><strong>Camera scissor lift.</strong> Driven by a servo turning a 1.5 mm pitch threaded rod. Foam-board prototypes broke repeatedly, so the linkages were plasma-cut from sheet steel. We cut the target height from 1 m to just under 0.6 m to keep the centre of mass low.</li>
+<li><strong>Gearing.</strong> 17:64 gave the best acceleration on paper, but the gears couldn't mesh without an extra idler, so we used 29:64.</li>
+</ul>
+        </section>
+        <section class="detail-section">
+          <h2>Control and electronics</h2>
+          <p>Driving the motor and steering servo directly from the Pi gave jittery steering and unreliable speed control, so we split the system in two. An RC transmitter drives the motor, steering and scissor lift, while the Pi, viewed remotely over VNC, runs the camera and GPS. Each system keeps working if the other fails. Pictures are saved with the date, time and GPS location in the file name.</p>
+        </section>
+        <section class="detail-section">
+          <h2>Outcome</h2>
+          <p>The project won EDT Project of the Year and a CREST Gold Award. The global Raspberry Pi shortage limited what we could build, and with a bigger budget we would have gone for autonomous navigation with a sensor suite.</p>
+        </section>
+      </article>
+
+      <aside class="detail-aside">
+        <h3>At a glance</h3>
+        <div class="facts">
+          <div class="fact"><span class="fact-label">Awards</span><span class="fact-value">EDT Project of the Year, CREST Gold</span></div>
+          <div class="fact"><span class="fact-label">Suspension</span><span class="fact-value">Double wishbone, push-rod</span></div>
+          <div class="fact"><span class="fact-label">Steering lock</span><span class="fact-value">40° (bell crank)</span></div>
+          <div class="fact"><span class="fact-label">Final gear ratio</span><span class="fact-value">29:64</span></div>
+        </div>
+        <h3>Skills &amp; tools</h3>
+        <div class="tags">
+          <span class="tag">SolidWorks</span>
+          <span class="tag">Suspension Design</span>
+          <span class="tag">Steering Geometry</span>
+          <span class="tag">3D Printing</span>
+          <span class="tag">Raspberry Pi</span>
+          <span class="tag">Project Management</span>
+        </div>
+      </aside>
+    </div>
+
+    <nav class="detail-pager">
+      <a class="pager-link prev" href="medical-delivery-uav.html"><i class="fa-solid fa-arrow-left"></i> <span><small>Previous project</small>TDI Challenge Medical Delivery UAV</span></a>
+      <a class="pager-link next" href="wing-box-bending-torsion.html"><span><small>Next project</small>Wing Box Bending–Torsion Test</span> <i class="fa-solid fa-arrow-right"></i></a>
+    </nav>
+  </main>
+
+  <footer class="detail-footer">
+    <p><a href="../index.html#contact">Get in touch</a> · <a href="../Shabaa_Alam_CV.pdf" target="_blank">Download CV</a></p>
+    <p class="footer-bottom-text">© Shabaa Alam · MEng Aeronautical Engineering, Imperial College London</p>
+  </footer>
+
+  <!-- FULLSCREEN LIGHTBOX MODAL -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <span class="lightbox-close">&times;</span>
+    <img class="lightbox-content" id="lightbox-img" alt="Full Image Preview" />
+    <div id="lightbox-caption"></div>
+  </div>
+
+  <script src="../script.js"></script>
+</body>
+</html>

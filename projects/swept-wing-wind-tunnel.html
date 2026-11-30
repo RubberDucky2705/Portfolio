@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/svg+xml" href="../assets/img/logo.svg"/>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Swept Wing Wind Tunnel &amp; Panel Method | Shabaa Alam</title>
+  <meta name="description" content="Measured surface pressures and tuft behaviour on a tapered swept wing at Re = 4×10⁵, captured its tip-first trailing-edge stall, and showed where a Fortran panel code stops matching."/>
+  <link rel="stylesheet" href="../style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'"/>
+</head>
+
+<body class="detail-body">
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <a href="../index.html#about" class="brand-link">
+        <img src="../assets/img/logo.svg" alt="SA Logo" class="nav-logo"/>
+        <span>Shabaa Alam</span>
+      </a>
+    </div>
+    <ul class="nav-links">
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../index.html#extracurricular">Extracurricular</a></li>
+      <li><a href="../index.html#academic">Academic</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main class="detail-page">
+    <a class="back-link" href="../index.html#academic"><i class="fa-solid fa-arrow-left"></i> Back to Notable Academic Projects</a>
+
+    <header class="detail-hero">
+      <span class="badge academic inline">3rd Year Lab</span>
+      <h1>Swept Wing Wind Tunnel &amp; Panel Method</h1>
+      <p class="detail-role">Aerodynamic Testing &amp; Analysis (Group Lab, Aerodynamics 3)</p>
+      <p class="detail-summary">Measured surface pressures and tuft behaviour on a tapered swept wing at Re = 4×10⁵, captured its tip-first trailing-edge stall, and showed where a Fortran panel code stops matching.</p>
+      <div class="detail-meta">
+          <div class="meta-item"><span class="meta-label">When</span><span class="meta-value">November 2026</span></div>
+          <div class="meta-item"><span class="meta-label">Module</span><span class="meta-value">Aerodynamics 3, Imperial College London</span></div>
+          <div class="meta-item"><span class="meta-label">Team</span><span class="meta-value">Lab group of six</span></div>
+      </div>
+    </header>
+
+      <div class="detail-gallery" data-images='[&quot;../assets/img/SweptWing_Tunnel.jpg&quot;, &quot;../assets/img/SweptWing_Exp.png&quot;, &quot;../assets/img/SweptWing_Cp.png&quot;, &quot;../assets/img/SweptWing_1.png&quot;, &quot;../assets/img/SweptWing_2.png&quot;]' data-captions='[&quot;Swept wing in the wind tunnel&quot;, &quot;Wind tunnel vs panel code sectional lift&quot;, &quot;Best and worst pressure prediction&quot;, &quot;Lift curves and spanwise loading&quot;, &quot;Panel code mesh convergence&quot;]'>
+        <div class="detail-stage">
+          <img src="../assets/img/SweptWing_Tunnel.jpg" alt="Swept wing in the wind tunnel" onclick="openLightbox(this)"/>
+          <button class="nav-arrow left-arrow" onclick="cycleImage(event, this, -1)" aria-label="Previous image"><i class="fa-solid fa-chevron-left"></i></button>
+          <button class="nav-arrow right-arrow" onclick="cycleImage(event, this, 1)" aria-label="Next image"><i class="fa-solid fa-chevron-right"></i></button>
+          <div class="media-indicator">1/5</div>
+        </div>
+        <p class="detail-caption">Swept wing in the wind tunnel</p>
+        <div class="detail-thumbs">
+          <button class="thumb active" onclick="showImage(this, 0)" aria-label="Swept wing in the wind tunnel"><img src="../assets/img/SweptWing_Tunnel.jpg" alt=""/></button>
+          <button class="thumb" onclick="showImage(this, 1)" aria-label="Wind tunnel vs panel code sectional lift"><img src="../assets/img/SweptWing_Exp.png" alt=""/></button>
+          <button class="thumb" onclick="showImage(this, 2)" aria-label="Best and worst pressure prediction"><img src="../assets/img/SweptWing_Cp.png" alt=""/></button>
+          <button class="thumb" onclick="showImage(this, 3)" aria-label="Lift curves and spanwise loading"><img src="../assets/img/SweptWing_1.png" alt=""/></button>
+          <button class="thumb" onclick="showImage(this, 4)" aria-label="Panel code mesh convergence"><img src="../assets/img/SweptWing_2.png" alt=""/></button>
+        </div>
+      </div>
+
+    <div class="detail-layout">
+      <article class="detail-article">
+        <section class="detail-section">
+          <h2>Overview</h2>
+          <p>Sweep and taper change how a wing carries lift and how it stalls. We tested a high-aspect-ratio swept wing (17% thick GA(W)-1 section, aspect ratio 7.5, 36.9° leading-edge sweep, taper ratio 0.42, 1.5° of washout) in a low-speed tunnel at root incidences of 0°, 6° and 16°. We read surface pressures at three spanwise stations with a manometer and watched wool tufts to see where the flow separated. We then compared the measurements with a 3D inviscid panel code.</p>
+        </section>
+        <section class="detail-section">
+          <h2>Setting up the test</h2>
+          <p>We set the tunnel speed to hold Re = 4 × 10⁵ on the 225 mm root chord. Using the ideal gas law and Sutherland's law for viscosity at the lab's 25.2 °C, that needed 28.6 m/s (Mach 0.08). A warmer lab means thinner, more viscous air, so it needs a higher speed for the same Reynolds number.</p>
+        </section>
+        <section class="detail-section">
+          <h2>What we saw</h2>
+          <ul>
+<li><strong>Spanwise flow.</strong> At 6° the tufts on the outboard rear of the wing turned outboard, showing the spanwise drift that sweep drives.</li>
+<li><strong>Tip-first stall.</strong> The tip stalled first at 18°, then mid-span at 20°, then the root at 23°. In each case it started at the trailing edge, which is typical of a thick section.</li>
+<li><strong>Lift-curve slope.</strong> Sweep and finite aspect ratio together cut the slope from about 0.115 to 0.077 per degree. The panel code's 0.078 per degree was within 1% of the DATCOM estimate, while the measured section slopes were 15 to 30% lower.</li>
+</ul>
+        </section>
+        <section class="detail-section">
+          <h2>Where the panel code breaks down</h2>
+          <p>Below stall the panel code follows the measured trend. At 16° it still predicts a tip section cl of about 1.45 with a suction peak near Cp = −4.6, but the stalled tip actually gave 0.76. An inviscid code has no boundary layer, so it can't see separation or the outboard boundary-layer drift that causes it. On a real aircraft, tip stall means lost aileron authority and pitch-up, which is why designers add washout, fences or slats.</p>
+        </section>
+        <section class="detail-section">
+          <h2>Panel code convergence</h2>
+          <p>I also ran the Fortran panel code across about 30 mesh resolutions to see how the answer depends on panel count. Some early fine-mesh runs gave unphysical lift values. Re-running with the recompiled 64-bit build gave consistent results, with wing CL about 0.64 at 6°.</p>
+        </section>
+      </article>
+
+      <aside class="detail-aside">
+        <h3>At a glance</h3>
+        <div class="facts">
+          <div class="fact"><span class="fact-label">Reynolds number</span><span class="fact-value">4 × 10⁵ (root chord)</span></div>
+          <div class="fact"><span class="fact-label">Sweep / AR</span><span class="fact-value">36.9° LE / 7.5</span></div>
+          <div class="fact"><span class="fact-label">Taper / twist</span><span class="fact-value">0.42 / −1.5° washout</span></div>
+          <div class="fact"><span class="fact-label">Tip at 16°</span><span class="fact-value">cl 0.76 measured vs 1.45 predicted</span></div>
+        </div>
+        <h3>Skills &amp; tools</h3>
+        <div class="tags">
+          <span class="tag">Wind Tunnel</span>
+          <span class="tag">Panel Methods</span>
+          <span class="tag">Fortran</span>
+          <span class="tag">MATLAB</span>
+          <span class="tag">Pressure Measurement</span>
+          <span class="tag">Stall</span>
+        </div>
+      </aside>
+    </div>
+
+    <nav class="detail-pager">
+      <a class="pager-link prev" href="wing-box-bending-torsion.html"><i class="fa-solid fa-arrow-left"></i> <span><small>Previous project</small>Wing Box Bending–Torsion Test</span></a>
+      <a class="pager-link next" href="duocopter-pid-controller.html"><span><small>Next project</small>Guided Duocopter PID Controller</span> <i class="fa-solid fa-arrow-right"></i></a>
+    </nav>
+  </main>
+
+  <footer class="detail-footer">
+    <p><a href="../index.html#contact">Get in touch</a> · <a href="../Shabaa_Alam_CV.pdf" target="_blank">Download CV</a></p>
+    <p class="footer-bottom-text">© Shabaa Alam · MEng Aeronautical Engineering, Imperial College London</p>
+  </footer>
+
+  <!-- FULLSCREEN LIGHTBOX MODAL -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <span class="lightbox-close">&times;</span>
+    <img class="lightbox-content" id="lightbox-img" alt="Full Image Preview" />
+    <div id="lightbox-caption"></div>
+  </div>
+
+  <script src="../script.js"></script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/svg+xml" href="../assets/img/logo.svg"/>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Guided Duocopter PID Controller | Shabaa Alam</title>
+  <meta name="description" content="Built a Simulink physics model of a duocopter on a vertical test rig and tuned a discrete PID controller against a cost function that trades altitude-tracking error against energy use."/>
+  <link rel="stylesheet" href="../style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'"/>
+</head>
+
+<body class="detail-body">
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <a href="../index.html#about" class="brand-link">
+        <img src="../assets/img/logo.svg" alt="SA Logo" class="nav-logo"/>
+        <span>Shabaa Alam</span>
+      </a>
+    </div>
+    <ul class="nav-links">
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../index.html#extracurricular">Extracurricular</a></li>
+      <li><a href="../index.html#academic">Academic</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main class="detail-page">
+    <a class="back-link" href="../index.html#academic"><i class="fa-solid fa-arrow-left"></i> Back to Notable Academic Projects</a>
+
+    <header class="detail-hero">
+      <span class="badge academic inline">2nd Year Final</span>
+      <h1>Guided Duocopter PID Controller</h1>
+      <p class="detail-role">Control &amp; Systems (controls sub-team)</p>
+      <p class="detail-summary">Built a Simulink physics model of a duocopter on a vertical test rig and tuned a discrete PID controller against a cost function that trades altitude-tracking error against energy use.</p>
+      <div class="detail-meta">
+          <div class="meta-item"><span class="meta-label">When</span><span class="meta-value">Spring–Summer 2026</span></div>
+          <div class="meta-item"><span class="meta-label">Module</span><span class="meta-value">Engineering Practice 2 Design-Build-Test</span></div>
+          <div class="meta-item"><span class="meta-label">Team</span><span class="meta-value">Group 8, six students</span></div>
+      </div>
+    </header>
+
+      <div class="detail-gallery" data-images='[&quot;../assets/img/DuoCopter_1.png&quot;, &quot;../assets/img/DuoCopter_2.png&quot;, &quot;../assets/img/DuoCopter_3.png&quot;, &quot;../assets/img/DuoCopter_4.jpg&quot;]' data-captions='[&quot;Hardware rig&quot;, &quot;Simulink diagram&quot;, &quot;Structural FEA&quot;, &quot;Test 3D print&quot;]'>
+        <div class="detail-stage">
+          <img src="../assets/img/DuoCopter_1.png" alt="Hardware rig" onclick="openLightbox(this)"/>
+          <button class="nav-arrow left-arrow" onclick="cycleImage(event, this, -1)" aria-label="Previous image"><i class="fa-solid fa-chevron-left"></i></button>
+          <button class="nav-arrow right-arrow" onclick="cycleImage(event, this, 1)" aria-label="Next image"><i class="fa-solid fa-chevron-right"></i></button>
+          <div class="media-indicator">1/4</div>
+        </div>
+        <p class="detail-caption">Hardware rig</p>
+        <div class="detail-thumbs">
+          <button class="thumb active" onclick="showImage(this, 0)" aria-label="Hardware rig"><img src="../assets/img/DuoCopter_1.png" alt=""/></button>
+          <button class="thumb" onclick="showImage(this, 1)" aria-label="Simulink diagram"><img src="../assets/img/DuoCopter_2.png" alt=""/></button>
+          <button class="thumb" onclick="showImage(this, 2)" aria-label="Structural FEA"><img src="../assets/img/DuoCopter_3.png" alt=""/></button>
+          <button class="thumb" onclick="showImage(this, 3)" aria-label="Test 3D print"><img src="../assets/img/DuoCopter_4.jpg" alt=""/></button>
+        </div>
+      </div>
+
+    <div class="detail-layout">
+      <article class="detail-article">
+        <section class="detail-section">
+          <h2>The brief</h2>
+          <p>Design a 3D-printed arm and a control law for a duocopter that slides up and down a vertical track carrying a payload, and fly an altitude profile that is unknown in advance. The score rewards accurate tracking, low energy use and low manufacturing cost. The controller had to be a discrete Simulink block that takes the measured and target heights and outputs one integer throttle command for both motors.</p>
+        </section>
+        <section class="detail-section">
+          <h2>Team and my part</h2>
+          <p>Our group of six split into a structures sub-team and a controls sub-team of three each. I worked on the controls side, building and testing the Simulink models and thrust look-up tables.</p>
+        </section>
+        <section class="detail-section">
+          <h2>Physics model</h2>
+          <ul>
+<li><strong>Changing mass.</strong> The power cables hanging under the cart add weight as it climbs, so the moving mass was modelled as m(h) = 0.546 + 0.190h kg. The extra term from that changing mass is worth about 10% of throttle during big height changes.</li>
+<li><strong>Thrust and motor lag.</strong> Thrust came from a quadratic fit to the motor test data, corrected for arm tip deflection, with a first-order lag for the motor response at the LiDAR's 0.05 s sample time.</li>
+<li><strong>Friction.</strong> Coulomb friction with a smooth transition between static and kinetic friction, so the discrete simulation doesn't chatter between stick and slip.</li>
+<li><strong>Sensor noise.</strong> LiDAR noise was measured from the hover section of the sample mission (variance 5.7 × 10⁻⁵ m²) and added to the model.</li>
+</ul>
+        </section>
+        <section class="detail-section">
+          <h2>Controller</h2>
+          <p>We used a discrete PID with a derivative filter (N = 20), a second-derivative term to handle the changing mass, anti-windup, a 60% throttle cap and a variable error limiter that acts as a brake on large steps. We picked the gains by minimising a cost function weighting mean-square tracking error and energy use 4:3, in line with the marking scheme. The final gains were Kp = 121.4, Ki = 112.2 and Kd = 39.4.</p>
+        </section>
+        <section class="detail-section">
+          <h2>Predicted performance</h2>
+          <p>On the sample mission the model predicted a mean-square deviation of 0.0062 m² using 10.8 kJ. With ±10% payload mass, the MSD stayed between 0.0059 and 0.0069 m², so the controller is robust to mass changes. The structures sub-team's generatively designed nylon arm weighed 42.6 g with a buckling safety factor of 3.6 and cost $8.67 to print.</p>
+        </section>
+      </article>
+
+      <aside class="detail-aside">
+        <h3>At a glance</h3>
+        <div class="facts">
+          <div class="fact"><span class="fact-label">Simulated MSD</span><span class="fact-value">0.0062 m²</span></div>
+          <div class="fact"><span class="fact-label">Simulated energy</span><span class="fact-value">10.8 kJ</span></div>
+          <div class="fact"><span class="fact-label">Arm mass</span><span class="fact-value">42.6 g</span></div>
+          <div class="fact"><span class="fact-label">Arm safety factor</span><span class="fact-value">3.6 (buckling)</span></div>
+        </div>
+        <h3>Skills &amp; tools</h3>
+        <div class="tags">
+          <span class="tag">MATLAB</span>
+          <span class="tag">Simulink</span>
+          <span class="tag">PID Control</span>
+          <span class="tag">System Modelling</span>
+          <span class="tag">Abaqus FEA</span>
+          <span class="tag">3D Printing</span>
+        </div>
+      </aside>
+    </div>
+
+    <nav class="detail-pager">
+      <a class="pager-link prev" href="swept-wing-wind-tunnel.html"><i class="fa-solid fa-arrow-left"></i> <span><small>Previous project</small>Swept Wing Wind Tunnel &amp; Panel Method</span></a>
+      <a class="pager-link next" href="aircraft-autopilot.html"><span><small>Next project</small>Simulink Aircraft Autopilot</span> <i class="fa-solid fa-arrow-right"></i></a>
+    </nav>
+  </main>
+
+  <footer class="detail-footer">
+    <p><a href="../index.html#contact">Get in touch</a> · <a href="../Shabaa_Alam_CV.pdf" target="_blank">Download CV</a></p>
+    <p class="footer-bottom-text">© Shabaa Alam · MEng Aeronautical Engineering, Imperial College London</p>
+  </footer>
+
+  <!-- FULLSCREEN LIGHTBOX MODAL -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <span class="lightbox-close">&times;</span>
+    <img class="lightbox-content" id="lightbox-img" alt="Full Image Preview" />
+    <div id="lightbox-caption"></div>
+  </div>
+
+  <script src="../script.js"></script>
+</body>
+</html>

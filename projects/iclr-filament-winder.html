@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/svg+xml" href="../assets/img/logo.svg"/>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ICLR Ember Rocket Team (EuRoC) | Shabaa Alam</title>
+  <meta name="description" content="Designing the drive train and structure of a filament winding machine for carbon-fibre pressure vessels, and machining its drive shaft parts to bearing tolerances."/>
+  <link rel="stylesheet" href="../style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'"/>
+</head>
+
+<body class="detail-body">
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <a href="../index.html#about" class="brand-link">
+        <img src="../assets/img/logo.svg" alt="SA Logo" class="nav-logo"/>
+        <span>Shabaa Alam</span>
+      </a>
+    </div>
+    <ul class="nav-links">
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../index.html#extracurricular">Extracurricular</a></li>
+      <li><a href="../index.html#academic">Academic</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main class="detail-page">
+    <a class="back-link" href="../index.html#extracurricular"><i class="fa-solid fa-arrow-left"></i> Back to Extracurricular & Team Projects</a>
+
+    <header class="detail-hero">
+      <span class="badge team inline">Team Project</span>
+      <h1>ICLR Ember Rocket Team (EuRoC)</h1>
+      <p class="detail-role">Design &amp; Manufacturing Engineer, filament winder</p>
+      <p class="detail-summary">Designing the drive train and structure of a filament winding machine for carbon-fibre pressure vessels, and machining its drive shaft parts to bearing tolerances.</p>
+      <div class="detail-meta">
+          <div class="meta-item"><span class="meta-label">When</span><span class="meta-value">2025 – present</span></div>
+          <div class="meta-item"><span class="meta-label">Team</span><span class="meta-value">Imperial College London Rocketry</span></div>
+          <div class="meta-item"><span class="meta-label">Competition</span><span class="meta-value">EuRoC (European Rocketry Challenge)</span></div>
+      </div>
+    </header>
+
+      <div class="detail-gallery" data-images='[&quot;../assets/img/ICLR_1.png&quot;, &quot;../assets/img/ICLR_2.png&quot;, &quot;../assets/img/ICLR_3.jpg&quot;]' data-captions='[&quot;Winder assembly in Fusion 360&quot;, &quot;Shaft fit toleranced to 5 microns&quot;, &quot;Drive shaft part in the lathe&quot;]'>
+        <div class="detail-stage">
+          <img src="../assets/img/ICLR_1.png" alt="Winder assembly in Fusion 360" onclick="openLightbox(this)"/>
+          <button class="nav-arrow left-arrow" onclick="cycleImage(event, this, -1)" aria-label="Previous image"><i class="fa-solid fa-chevron-left"></i></button>
+          <button class="nav-arrow right-arrow" onclick="cycleImage(event, this, 1)" aria-label="Next image"><i class="fa-solid fa-chevron-right"></i></button>
+          <div class="media-indicator">1/3</div>
+        </div>
+        <p class="detail-caption">Winder assembly in Fusion 360</p>
+        <div class="detail-thumbs">
+          <button class="thumb active" onclick="showImage(this, 0)" aria-label="Winder assembly in Fusion 360"><img src="../assets/img/ICLR_1.png" alt=""/></button>
+          <button class="thumb" onclick="showImage(this, 1)" aria-label="Shaft fit toleranced to 5 microns"><img src="../assets/img/ICLR_2.png" alt=""/></button>
+          <button class="thumb" onclick="showImage(this, 2)" aria-label="Drive shaft part in the lathe"><img src="../assets/img/ICLR_3.jpg" alt=""/></button>
+        </div>
+      </div>
+
+    <div class="detail-layout">
+      <article class="detail-article">
+        <section class="detail-section">
+          <h2>Overview</h2>
+          <p>Imperial College London Rocketry builds its rockets for the European Rocketry Challenge. To make carbon-fibre pressure vessels in-house, the team needs a filament winder: a machine that turns a mandrel while laying resin-wetted fibre tow onto it in a controlled pattern. I'm one of the engineers designing that machine, working mainly on its drive train, its mounting plates and the parts that have to be machined.</p>
+        </section>
+        <section class="detail-section">
+          <h2>What I did</h2>
+          <ul>
+<li><strong>Drive train selection.</strong> I chose the highest-torque NEMA 23 stepper we could source (3.0 N·m) and paired it with a 10:1 planetary gearbox. The gearbox drives the mandrel through an HTD 5 mm pitch timing belt, 40 mm wide with a fibreglass core, running from a small driving pulley to a large driven pulley.</li>
+<li><strong>Belt sizing.</strong> I worked out the belt length from the pulley diameters and wrap angles: about 501 mm with an idler tensioner in the loop and about 498 mm without one.</li>
+<li><strong>Design review changes.</strong> After each review I worked through the action list in CAD. We dropped the idler pulley and slotted the motor mount instead, so the motor slides along a lead screw to tension the belt. I spread the motor-plate mounting holes further apart to cut the bending moment on the plate, through-bolted the bearing plates so they no longer rely on friction, and standardised every M5 clearance hole at 5.5 mm. I also made an alternative bearing plate with a mount for a limit switch.</li>
+<li><strong>Design for manufacture.</strong> I lengthened the shaft shoulders so the part can be gripped properly in the chuck from either side, and left extra length at the pulley end to allow for play. I also remodelled the pulleys to match the parts on the bill of materials and added every fastener to the BOM.</li>
+<li><strong>Machining.</strong> I turned drive shaft parts on a manual lathe to a bearing fit with a 5 micron tolerance.</li>
+</ul>
+        </section>
+        <section class="detail-section">
+          <h2>Status</h2>
+          <p>The winder is still in development, so there are no winding results to report yet.</p>
+        </section>
+      </article>
+
+      <aside class="detail-aside">
+        <h3>At a glance</h3>
+        <div class="facts">
+          <div class="fact"><span class="fact-label">Motor</span><span class="fact-value">NEMA 23 stepper, 3.0 N·m</span></div>
+          <div class="fact"><span class="fact-label">Gearbox</span><span class="fact-value">10:1 planetary</span></div>
+          <div class="fact"><span class="fact-label">Belt</span><span class="fact-value">HTD 5 mm pitch, 40 mm wide</span></div>
+          <div class="fact"><span class="fact-label">Fit tolerance</span><span class="fact-value">5 µm</span></div>
+        </div>
+        <h3>Skills &amp; tools</h3>
+        <div class="tags">
+          <span class="tag">Fusion 360</span>
+          <span class="tag">CAD</span>
+          <span class="tag">Manual Lathe</span>
+          <span class="tag">Machining</span>
+          <span class="tag">Timing Belts</span>
+          <span class="tag">ISO Fits</span>
+        </div>
+      </aside>
+    </div>
+
+    <nav class="detail-pager">
+      <span></span>
+      <a class="pager-link next" href="formula-student-seat.html"><span><small>Next project</small>Imperial Formula Racing (Formula Student)</span> <i class="fa-solid fa-arrow-right"></i></a>
+    </nav>
+  </main>
+
+  <footer class="detail-footer">
+    <p><a href="../index.html#contact">Get in touch</a> · <a href="../Shabaa_Alam_CV.pdf" target="_blank">Download CV</a></p>
+    <p class="footer-bottom-text">© Shabaa Alam · MEng Aeronautical Engineering, Imperial College London</p>
+  </footer>
+
+  <!-- FULLSCREEN LIGHTBOX MODAL -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <span class="lightbox-close">&times;</span>
+    <img class="lightbox-content" id="lightbox-img" alt="Full Image Preview" />
+    <div id="lightbox-caption"></div>
+  </div>
+
+  <script src="../script.js"></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/svg+xml" href="../assets/img/logo.svg"/>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MATLAB Airfoil Streamline Generator | Shabaa Alam</title>
+  <meta name="description" content="Wrote a doublet panel code in MATLAB that generates any NACA 4-digit aerofoil, solves for its potential flow and plots the streamlines and velocity field around it."/>
+  <link rel="stylesheet" href="../style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'"/>
+</head>
+
+<body class="detail-body">
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <a href="../index.html#about" class="brand-link">
+        <img src="../assets/img/logo.svg" alt="SA Logo" class="nav-logo"/>
+        <span>Shabaa Alam</span>
+      </a>
+    </div>
+    <ul class="nav-links">
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../index.html#extracurricular">Extracurricular</a></li>
+      <li><a href="../index.html#academic">Academic</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main class="detail-page">
+    <a class="back-link" href="../index.html#academic"><i class="fa-solid fa-arrow-left"></i> Back to Notable Academic Projects</a>
+
+    <header class="detail-hero">
+      <span class="badge solo inline">Solo Project</span>
+      <h1>MATLAB Airfoil Streamline Generator</h1>
+      <p class="detail-role">1st Year Computational Project</p>
+      <p class="detail-summary">Wrote a doublet panel code in MATLAB that generates any NACA 4-digit aerofoil, solves for its potential flow and plots the streamlines and velocity field around it.</p>
+      <div class="detail-meta">
+          <div class="meta-item"><span class="meta-label">When</span><span class="meta-value">2024 – 2025</span></div>
+          <div class="meta-item"><span class="meta-label">Module</span><span class="meta-value">Computing &amp; Numerical Methods 1</span></div>
+          <div class="meta-item"><span class="meta-label">Type</span><span class="meta-value">Individual coursework</span></div>
+      </div>
+    </header>
+
+      <div class="detail-gallery" data-images='[&quot;../assets/img/Streamlines_1.png&quot;, &quot;../assets/img/Streamlines_2.png&quot;]' data-captions='[&quot;Streamlines around an aerofoil&quot;, &quot;Velocity vector field&quot;]'>
+        <div class="detail-stage">
+          <img src="../assets/img/Streamlines_1.png" alt="Streamlines around an aerofoil" onclick="openLightbox(this)"/>
+          <button class="nav-arrow left-arrow" onclick="cycleImage(event, this, -1)" aria-label="Previous image"><i class="fa-solid fa-chevron-left"></i></button>
+          <button class="nav-arrow right-arrow" onclick="cycleImage(event, this, 1)" aria-label="Next image"><i class="fa-solid fa-chevron-right"></i></button>
+          <div class="media-indicator">1/2</div>
+        </div>
+        <p class="detail-caption">Streamlines around an aerofoil</p>
+        <div class="detail-thumbs">
+          <button class="thumb active" onclick="showImage(this, 0)" aria-label="Streamlines around an aerofoil"><img src="../assets/img/Streamlines_1.png" alt=""/></button>
+          <button class="thumb" onclick="showImage(this, 1)" aria-label="Velocity vector field"><img src="../assets/img/Streamlines_2.png" alt=""/></button>
+        </div>
+      </div>
+
+    <div class="detail-layout">
+      <article class="detail-article">
+        <section class="detail-section">
+          <h2>What it does</h2>
+          <p>The program asks for a NACA 4-digit aerofoil, a freestream speed, an angle of attack and a number of panels. It then computes the inviscid, incompressible flow around the aerofoil and plots the streamlines and velocity vectors. For the NACA 2412 it also sweeps angle of attack from 0° to 10° at 100, 200 and 500 panels and plots the lift curves against XFOIL data.</p>
+        </section>
+        <section class="detail-section">
+          <h2>How it works</h2>
+          <ul>
+<li><strong>Geometry.</strong> A <code>panelgen</code> function builds the aerofoil from the NACA camber-line and thickness equations, applying the thickness perpendicular to the camber line. Panel end points use cosine spacing, which clusters panels at the leading and trailing edges.</li>
+<li><strong>Panels.</strong> Each panel carries a constant-strength doublet, plus a wake panel running from the trailing edge out to a large distance downstream.</li>
+<li><strong>Solving.</strong> Requiring zero normal velocity at every panel centre, plus a Kutta condition at the trailing edge, gives an (N+1) × (N+1) linear system for the doublet strengths. The matrix is close to singular, which is normal for this problem.</li>
+<li><strong>Lift.</strong> The lift coefficient comes from the strength of the wake doublet.</li>
+<li><strong>Flow field.</strong> The code evaluates velocities on a grid around the aerofoil, masks out the points inside it with <code>inpolygon</code>, and draws streamlines with <code>streamslice</code> and arrows with <code>quiver</code>. All plots are saved programmatically.</li>
+</ul>
+        </section>
+        <section class="detail-section">
+          <h2>Cases run</h2>
+          <p>I ran NACA 0015, 2412, 2415 and 4321 sections at angles from −10° to 15°, with between 20 and 500 panels, to see how the flow pattern and the solution change with resolution.</p>
+        </section>
+      </article>
+
+      <aside class="detail-aside">
+        <h3>At a glance</h3>
+        <div class="facts">
+          <div class="fact"><span class="fact-label">Method</span><span class="fact-value">Constant-strength doublet panels</span></div>
+          <div class="fact"><span class="fact-label">Geometry</span><span class="fact-value">Any NACA 4-digit aerofoil</span></div>
+          <div class="fact"><span class="fact-label">Panels tested</span><span class="fact-value">20 to 500</span></div>
+          <div class="fact"><span class="fact-label">Validation</span><span class="fact-value">NACA 2412 vs XFOIL</span></div>
+        </div>
+        <h3>Skills &amp; tools</h3>
+        <div class="tags">
+          <span class="tag">MATLAB</span>
+          <span class="tag">Potential Flow</span>
+          <span class="tag">Panel Methods</span>
+          <span class="tag">Linear Algebra</span>
+          <span class="tag">Fluid Dynamics</span>
+          <span class="tag">Algorithms</span>
+        </div>
+      </aside>
+    </div>
+
+    <nav class="detail-pager">
+      <a class="pager-link prev" href="model-wind-turbine.html"><i class="fa-solid fa-arrow-left"></i> <span><small>Previous project</small>Model Wind Turbine Structural Rig</span></a>
+      <span></span>
+    </nav>
+  </main>
+
+  <footer class="detail-footer">
+    <p><a href="../index.html#contact">Get in touch</a> · <a href="../Shabaa_Alam_CV.pdf" target="_blank">Download CV</a></p>
+    <p class="footer-bottom-text">© Shabaa Alam · MEng Aeronautical Engineering, Imperial College London</p>
+  </footer>
+
+  <!-- FULLSCREEN LIGHTBOX MODAL -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <span class="lightbox-close">&times;</span>
+    <img class="lightbox-content" id="lightbox-img" alt="Full Image Preview" />
+    <div id="lightbox-caption"></div>
+  </div>
+
+  <script src="../script.js"></script>
+</body>
+</html>

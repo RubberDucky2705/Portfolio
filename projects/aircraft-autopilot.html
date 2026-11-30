@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/svg+xml" href="../assets/img/logo.svg"/>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Simulink Aircraft Autopilot | Shabaa Alam</title>
+  <meta name="description" content="Computed an aircraft&#x27;s stability derivatives, compared its predicted dynamic modes with flight-simulator tests, then designed and flight-tested PID roll, climb-angle and speed autopilots."/>
+  <link rel="stylesheet" href="../style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'"/>
+</head>
+
+<body class="detail-body">
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <a href="../index.html#about" class="brand-link">
+        <img src="../assets/img/logo.svg" alt="SA Logo" class="nav-logo"/>
+        <span>Shabaa Alam</span>
+      </a>
+    </div>
+    <ul class="nav-links">
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../index.html#extracurricular">Extracurricular</a></li>
+      <li><a href="../index.html#academic">Academic</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main class="detail-page">
+    <a class="back-link" href="../index.html#academic"><i class="fa-solid fa-arrow-left"></i> Back to Notable Academic Projects</a>
+
+    <header class="detail-hero">
+      <span class="badge academic inline">2nd Year Lab</span>
+      <h1>Simulink Aircraft Autopilot</h1>
+      <p class="detail-role">Flight Dynamics &amp; Control Lab (group of six)</p>
+      <p class="detail-summary">Computed an aircraft&#x27;s stability derivatives, compared its predicted dynamic modes with flight-simulator tests, then designed and flight-tested PID roll, climb-angle and speed autopilots.</p>
+      <div class="detail-meta">
+          <div class="meta-item"><span class="meta-label">When</span><span class="meta-value">February–March 2026</span></div>
+          <div class="meta-item"><span class="meta-label">Module</span><span class="meta-value">Flight Dynamics &amp; Control</span></div>
+          <div class="meta-item"><span class="meta-label">Team</span><span class="meta-value">Group 11, six students</span></div>
+      </div>
+    </header>
+
+      <div class="detail-gallery" data-images='[&quot;../assets/img/Autopilot_1.png&quot;, &quot;../assets/img/Autopilot_Phugoid.png&quot;, &quot;../assets/img/Autopilot_DutchRoll.png&quot;, &quot;../assets/img/Autopilot_2.png&quot;, &quot;../assets/img/Autopilot_3.png&quot;]' data-captions='[&quot;Control architecture&quot;, &quot;Flight-test phugoid response&quot;, &quot;Flight-test Dutch roll response&quot;, &quot;Wind tunnel tests&quot;, &quot;Simulink diagram&quot;]'>
+        <div class="detail-stage">
+          <img src="../assets/img/Autopilot_1.png" alt="Control architecture" onclick="openLightbox(this)"/>
+          <button class="nav-arrow left-arrow" onclick="cycleImage(event, this, -1)" aria-label="Previous image"><i class="fa-solid fa-chevron-left"></i></button>
+          <button class="nav-arrow right-arrow" onclick="cycleImage(event, this, 1)" aria-label="Next image"><i class="fa-solid fa-chevron-right"></i></button>
+          <div class="media-indicator">1/5</div>
+        </div>
+        <p class="detail-caption">Control architecture</p>
+        <div class="detail-thumbs">
+          <button class="thumb active" onclick="showImage(this, 0)" aria-label="Control architecture"><img src="../assets/img/Autopilot_1.png" alt=""/></button>
+          <button class="thumb" onclick="showImage(this, 1)" aria-label="Flight-test phugoid response"><img src="../assets/img/Autopilot_Phugoid.png" alt=""/></button>
+          <button class="thumb" onclick="showImage(this, 2)" aria-label="Flight-test Dutch roll response"><img src="../assets/img/Autopilot_DutchRoll.png" alt=""/></button>
+          <button class="thumb" onclick="showImage(this, 3)" aria-label="Wind tunnel tests"><img src="../assets/img/Autopilot_2.png" alt=""/></button>
+          <button class="thumb" onclick="showImage(this, 4)" aria-label="Simulink diagram"><img src="../assets/img/Autopilot_3.png" alt=""/></button>
+        </div>
+      </div>
+
+    <div class="detail-layout">
+      <article class="detail-article">
+        <section class="detail-section">
+          <h2>Overview</h2>
+          <p>The lab had two halves. First, we predicted an aircraft's natural dynamic modes from theory and checked them against flight tests in a simulator. Then we designed PID autopilots in Simulink and tested them in the same simulator. Everything was done at one flight condition: 230 kt indicated airspeed at 8000 ft, carrying 750 lb of payload and 3100 lb of fuel.</p>
+        </section>
+        <section class="detail-section">
+          <h2>Modelling the aircraft</h2>
+          <p>We calculated the inertias (for example I<sub>yy</sub> = 111,358 kg·m²) and the full set of dimensional stability and control derivatives, then built linearised longitudinal and lateral-directional state-space models. From these we predicted eigenvalues for the phugoid, short-period, roll subsidence, spiral and Dutch roll modes, using both the full model and reduced-order approximations.</p>
+        </section>
+        <section class="detail-section">
+          <h2>Theory vs flight test</h2>
+          <p>Every mode followed the trend linear theory predicts, but the numbers differed. The error in the real part of the eigenvalue was 23% for roll subsidence, 29% for short period and 35% for Dutch roll, and much larger for the slow phugoid and spiral modes. We traced the gaps to pilot inputs that weren't symmetric, an aircraft that wasn't perfectly trimmed, a left-roll tendency from engine torque or fuel distribution, and controls not returning to neutral when flown stick-free. In one spiral test a Dutch roll was excited by mistake and mixed the two modes together. On the theory side, the model ignores thrust effects and assumes the longitudinal and lateral motions are fully decoupled, which the flight data showed isn't quite true.</p>
+        </section>
+        <section class="detail-section">
+          <h2>Autopilot design and tuning</h2>
+          <p>We tuned each controller on its own, starting with proportional gain only. We used it to find the correct sign, then raised it for fast settling without much overshoot. Next we added integral action to remove steady-state error in pitch and speed, and finally derivative action to damp overshoot. The targets were about 2 s rise and 3 s settling for roll, 3 s and 5 s for pitch, and 5–10 s and 10–15 s for speed, allowing for engine spool-up. Gains that worked in Simulink were too aggressive in the simulator, and part of the confusion turned out to be a sign convention: the simulator treats nose-up stabilator as positive, the opposite of our lecture notes.</p>
+        </section>
+        <section class="detail-section">
+          <h2>Results</h2>
+          <p>The final controllers settled in about 4 s for roll, 17 s for climb angle and 25 s for speed, slower than our targets. With all three running together, the autopilot captured climb angles of +5° and −3° while holding 230 kt within about 25 s, and corrected roll disturbances in about 3 s. With more time we would have raised the derivative gains to cut the climb-angle overshoot and the drop in airspeed.</p>
+        </section>
+      </article>
+
+      <aside class="detail-aside">
+        <h3>At a glance</h3>
+        <div class="facts">
+          <div class="fact"><span class="fact-label">Test condition</span><span class="fact-value">230 kt IAS, 8000 ft</span></div>
+          <div class="fact"><span class="fact-label">Modes tested</span><span class="fact-value">5 (phugoid to spiral)</span></div>
+          <div class="fact"><span class="fact-label">Controllers</span><span class="fact-value">Roll, climb angle, speed</span></div>
+          <div class="fact"><span class="fact-label">Roll settling</span><span class="fact-value">≈ 4 s</span></div>
+        </div>
+        <h3>Skills &amp; tools</h3>
+        <div class="tags">
+          <span class="tag">Simulink</span>
+          <span class="tag">Flight Dynamics</span>
+          <span class="tag">PID Control</span>
+          <span class="tag">State-Space</span>
+          <span class="tag">Flight Simulator</span>
+          <span class="tag">MATLAB</span>
+        </div>
+      </aside>
+    </div>
+
+    <nav class="detail-pager">
+      <a class="pager-link prev" href="duocopter-pid-controller.html"><i class="fa-solid fa-arrow-left"></i> <span><small>Previous project</small>Guided Duocopter PID Controller</span></a>
+      <a class="pager-link next" href="model-wind-turbine.html"><span><small>Next project</small>Model Wind Turbine Structural Rig</span> <i class="fa-solid fa-arrow-right"></i></a>
+    </nav>
+  </main>
+
+  <footer class="detail-footer">
+    <p><a href="../index.html#contact">Get in touch</a> · <a href="../Shabaa_Alam_CV.pdf" target="_blank">Download CV</a></p>
+    <p class="footer-bottom-text">© Shabaa Alam · MEng Aeronautical Engineering, Imperial College London</p>
+  </footer>
+
+  <!-- FULLSCREEN LIGHTBOX MODAL -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <span class="lightbox-close">&times;</span>
+    <img class="lightbox-content" id="lightbox-img" alt="Full Image Preview" />
+    <div id="lightbox-caption"></div>
+  </div>
+
+  <script src="../script.js"></script>
+</body>
+</html>
