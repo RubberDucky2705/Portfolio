@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/svg+xml" href="../assets/img/logo.svg"/>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Long-Range Airliner Conceptual Design | Shabaa Alam</title>
+  <meta name="description" content="Sized the tail and checked static and dynamic stability, trim, take-off rotation and engine-out control against FAR 25 for my group&#x27;s 150-seat passenger and freight airliner concept."/>
+  <link rel="stylesheet" href="../style.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'"/>
+</head>
+
+<body class="detail-body">
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <a href="../index.html#about" class="brand-link">
+        <img src="../assets/img/logo.svg" alt="SA Logo" class="nav-logo"/>
+        <span>Shabaa Alam</span>
+      </a>
+    </div>
+    <ul class="nav-links">
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../index.html#extracurricular">Extracurricular</a></li>
+      <li><a href="../index.html#academic">Academic</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main class="detail-page">
+    <a class="back-link" href="../index.html#academic"><i class="fa-solid fa-arrow-left"></i> Back to Notable Academic Projects</a>
+
+    <header class="detail-hero">
+      <span class="badge academic inline">3rd Year Group Project</span>
+      <h1>Long-Range Airliner Conceptual Design</h1>
+      <p class="detail-role">Empennage, Stability &amp; Control (Aerospace Vehicle Design, group of five)</p>
+      <p class="detail-summary">Sized the tail and checked static and dynamic stability, trim, take-off rotation and engine-out control against FAR 25 for my group&#x27;s 150-seat passenger and freight airliner concept.</p>
+      <div class="detail-meta">
+          <div class="meta-item"><span class="meta-label">When</span><span class="meta-value">Autumn 2026</span></div>
+          <div class="meta-item"><span class="meta-label">Module</span><span class="meta-value">AERO60002 Aerospace Vehicle Design</span></div>
+          <div class="meta-item"><span class="meta-label">Team</span><span class="meta-value">Group 21, five students</span></div>
+      </div>
+    </header>
+
+      <div class="detail-gallery" data-images='[&quot;../assets/img/AVD_Render.jpg&quot;, &quot;../assets/img/AVD_ThreeView.png&quot;, &quot;../assets/img/AVD_ScissorPlot.png&quot;, &quot;../assets/img/AVD_TailArea.png&quot;]' data-captions='[&quot;Group 21 concept render&quot;, &quot;Three-view drawing (dimensions in mm)&quot;, &quot;Scissor plot: CG limits against tail size&quot;, &quot;Tail area needed by each stability and control boundary as the wing moves&quot;]'>
+        <div class="detail-stage">
+          <img src="../assets/img/AVD_Render.jpg" alt="Group 21 concept render" onclick="openLightbox(this)"/>
+          <button class="nav-arrow left-arrow" onclick="cycleImage(event, this, -1)" aria-label="Previous image"><i class="fa-solid fa-chevron-left"></i></button>
+          <button class="nav-arrow right-arrow" onclick="cycleImage(event, this, 1)" aria-label="Next image"><i class="fa-solid fa-chevron-right"></i></button>
+          <div class="media-indicator">1/4</div>
+        </div>
+        <p class="detail-caption">Group 21 concept render</p>
+        <div class="detail-thumbs">
+          <button class="thumb active" onclick="showImage(this, 0)" aria-label="Group 21 concept render"><img src="../assets/img/AVD_Render.jpg" alt=""/></button>
+          <button class="thumb" onclick="showImage(this, 1)" aria-label="Three-view drawing (dimensions in mm)"><img src="../assets/img/AVD_ThreeView.png" alt=""/></button>
+          <button class="thumb" onclick="showImage(this, 2)" aria-label="Scissor plot: CG limits against tail size"><img src="../assets/img/AVD_ScissorPlot.png" alt=""/></button>
+          <button class="thumb" onclick="showImage(this, 3)" aria-label="Tail area needed by each stability and control boundary as the wing moves"><img src="../assets/img/AVD_TailArea.png" alt=""/></button>
+        </div>
+      </div>
+
+    <div class="detail-layout">
+      <article class="detail-article">
+        <section class="detail-section">
+          <h2>The brief</h2>
+          <p>The Aerospace Vehicle Design coursework asks each group to take an aircraft from a brief to a full conceptual design. Ours had to carry 150 passengers and 40 t of cargo over 5,500 nmi at Mach 0.82. Group 21's answer is a low-wing twin with a conventional tail and two scaled GE9X engines under the wing. Its 67.5 m fuselage holds a two-class cabin (20 business, 130 economy) ahead of a separate main-deck cargo hold, aimed at a Shenzhen to Frankfurt freight and passenger route. At a maximum take-off mass of 289.4 t it has a 430 m² wing spanning 63.9 m, with 32° of quarter-chord sweep, a NASA SC(2)-0710 supercritical aerofoil, double-slotted flaps and slats.</p>
+        </section>
+        <section class="detail-section">
+          <h2>My part</h2>
+          <p>I was responsible for the empennage, stability, trim and control section of the design. I built the analysis in MATLAB using Raymer's methods and the course data, and checked the design against the FAR 25 stability and control requirements.</p>
+        </section>
+        <section class="detail-section">
+          <h2>Sizing the tail</h2>
+          <ul>
+<li><strong>Arrangement.</strong> I compared T-tail, cruciform and conventional layouts. A T-tail mainly earns its weight by clearing rear-mounted engines, and it risks deep stall in the wing and nacelle wake. With our engines on the wing, I chose a conventional low tail as the lightest layout that gives adequate stability.</li>
+<li><strong>First estimate, then resizing.</strong> Jet-transport volume coefficients gave 101 m² for the tailplane and 80 m² for the fin. Our loading range was only 11% MAC (21.8 to 32.9%), so I resized the tailplane from the scissor plot to 90 m². The fin grew to 88 m², because the large engines at 31% semispan give a big yawing moment if one fails.</li>
+<li><strong>Planform and section.</strong> A tailplane aspect ratio of 4.5 and more leading-edge sweep than the wing mean the tail stalls after the wing and meets compressibility later. I screened section thickness for drag divergence with the Korn relation: the 10% thick NACA 0010 reached 0.854 at the largest cruise tail lift, against a 0.84 criterion, and I kept it rather than a thinner section that would stall earlier.</li>
+<li><strong>A CAD check.</strong> At the first height of 2.0 m the tailplane root cut through the lower tail cone, so I raised it to 2.76 m. That kept it in the acceptable region of the Torenbeek wake chart, so no T-tail was needed.</li>
+</ul>
+        </section>
+        <section class="detail-section">
+          <h2>Stability and control results</h2>
+          <ul>
+<li><strong>Static stability.</strong> The lowest static margin in the cruise envelope is 10.9%, at 15,000 ft and Mach 0.6, more than twice the 5% criterion. That case sets the tail area. The aft stability limit sits at 38.8% MAC, 5.9 points behind the design aft CG.</li>
+<li><strong>Trim and rotation.</strong> In cruise the aircraft trims with between −4.4° and −0.6° of elevator across the CG range. Take-off rotation at V<sub>R</sub> needs −9.7°, leaving 15.3° to the stop.</li>
+<li><strong>Engine-out control.</strong> The fin is sized by the landing minimum control speed. With one engine out, V<sub>MCL</sub> is 70.6 m/s against a 72.0 m/s approach speed: a pass by 1.4 m/s, but only with an ideal rudder.</li>
+<li><strong>Dynamic modes.</strong> The short period is well damped (ζ = 0.42). The Dutch roll is positively damped (ζ = 0.095) as FAR 25 requires, but slowly, so the design includes a yaw damper for ride quality.</li>
+</ul>
+        </section>
+        <section class="detail-section">
+          <h2>Where the margins are thin</h2>
+          <p>The tail's weak points are its control margins, not its stability. Rotation uses the tailplane to within 0.01 of its maximum lift coefficient, the engine-out case passes only with an ideal rudder, and the fin tip sits 0.1 m above the height limit for the airport design group our span puts us in. I recommended cutting the fin aspect ratio from 1.7 to 1.65 in the next iteration, which brings the tip under the limit while still meeting V<sub>MCL</sub>. The tailplane also can't be finalised until the mass balance converges, because the wider raw CG range would need 105 m².</p>
+        </section>
+        <section class="detail-section">
+          <h2>How the whole aircraft did</h2>
+          <p>The concept meets the payload, cruise speed and field-length targets, with a 2,513 m take-off and a 1,833 m landing against the 3,000 m runway limit. It falls short in two places: the initial ceiling is 40,795 ft against the 42,000 ft required, and the full-payload range is 5,846 nmi with the performance drag model but 5,409 nmi with the earlier component drag polar, just under the 5,500 nmi target.</p>
+        </section>
+      </article>
+
+      <aside class="detail-aside">
+        <h3>At a glance</h3>
+        <div class="facts">
+          <div class="fact"><span class="fact-label">Max take-off mass</span><span class="fact-value">289.4 t</span></div>
+          <div class="fact"><span class="fact-label">Wing</span><span class="fact-value">430 m², 63.9 m span</span></div>
+          <div class="fact"><span class="fact-label">Tail areas</span><span class="fact-value">90 m² horizontal, 88 m² fin</span></div>
+          <div class="fact"><span class="fact-label">Min static margin</span><span class="fact-value">10.9% (5% required)</span></div>
+        </div>
+        <h3>Skills &amp; tools</h3>
+        <div class="tags">
+          <span class="tag">Aircraft Design</span>
+          <span class="tag">Stability &amp; Control</span>
+          <span class="tag">Tail Sizing</span>
+          <span class="tag">MATLAB</span>
+          <span class="tag">FAR 25</span>
+          <span class="tag">Raymer Methods</span>
+        </div>
+      </aside>
+    </div>
+
+    <nav class="detail-pager">
+      <a class="pager-link prev" href="paparazzi-rover.html"><i class="fa-solid fa-arrow-left"></i> <span><small>Previous project</small>EDT Industrial Cadets Paparazzi Rover</span></a>
+      <a class="pager-link next" href="wing-box-bending-torsion.html"><span><small>Next project</small>Wing Box Bending–Torsion Test</span> <i class="fa-solid fa-arrow-right"></i></a>
+    </nav>
+  </main>
+
+  <footer class="detail-footer">
+    <p><a href="../index.html#contact">Get in touch</a> · <a href="../Shabaa_Alam_CV.pdf" target="_blank">Download CV</a></p>
+    <p class="footer-bottom-text">© Shabaa Alam · MEng Aeronautical Engineering, Imperial College London</p>
+  </footer>
+
+  <!-- FULLSCREEN LIGHTBOX MODAL -->
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <span class="lightbox-close">&times;</span>
+    <img class="lightbox-content" id="lightbox-img" alt="Full Image Preview" />
+    <div id="lightbox-caption"></div>
+  </div>
+
+  <script src="../script.js"></script>
+</body>
+</html>
