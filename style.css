@@ -955,6 +955,52 @@ input:focus, textarea:focus {
   pointer-events: none;
 }
 
+.flow-speed {
+  position: absolute;
+  right: max(16px, 3%);
+  bottom: 10px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.75);
+  border: 1px solid var(--border-color);
+  backdrop-filter: blur(6px);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.flow-speed input {
+  width: 110px;
+  accent-color: var(--accent-glow);
+  cursor: pointer;
+}
+
+.flow-speed input:focus-visible {
+  outline: 2px solid var(--accent-glow);
+  outline-offset: 3px;
+}
+
+.flow-speed output {
+  min-width: 2.6em;
+  text-align: right;
+  color: var(--accent-glow);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 700px) {
+  .intro { padding-bottom: 90px; }
+  .flow-speed { right: 50%; transform: translateX(50%); bottom: 14px; }
+  .flow-hint { display: none; }
+}
+
 .flow-hint {
   position: absolute;
   left: 50%;
