@@ -123,8 +123,28 @@ document.addEventListener('keydown', function(e) {
     hero.appendChild(hint);
 
     const ctx = canvas.getContext('2d');
-    const U = 1.6; // free-stream speed, px per frame
-    const body = { x: 0, y: 0, tx: 0, ty: 0, R: 46, gamma: -120 };
+    const BASE_U = 1.6; // free-stream speed at 1x, px per frame
+    let U = BASE_U;     // current free-stream speed, set by the speed slider
+    const body = { x: 0, y: 0, tx: 0, ty: 0, R: 46 };
+
+    // Flow speed control (remembered between visits where the browser allows)
+    const control = document.createElement('label');
+    control.className = 'flow-speed';
+    control.innerHTML = '<span>Flow speed</span><input type="range" id="flow-speed" min="0.5" max="4" step="0.5" value="1" aria-label="Flow speed"/><output for="flow-speed">1×</output>';
+    hero.appendChild(control);
+    const slider = control.querySelector('input'), readout = control.querySelector('output');
+    function setSpeed(mul) {
+      U = BASE_U * mul;
+      slider.value = mul;
+      readout.textContent = mul + '×';
+    }
+    let saved = 1;
+    try { saved = parseFloat(localStorage.getItem('flowSpeed')) || 1; } catch (e) { /* storage blocked */ }
+    setSpeed(Math.min(4, Math.max(0.5, saved)));
+    slider.addEventListener('input', () => {
+      setSpeed(parseFloat(slider.value));
+      try { localStorage.setItem('flowSpeed', slider.value); } catch (e) { /* storage blocked */ }
+    });
     let W = 0, H = 0, particles = [], heroVisible = true;
 
     const homePos = () => { body.tx = W * 0.8; body.ty = H * 0.55; };
@@ -148,8 +168,10 @@ document.addEventListener('keydown', function(e) {
       const r4 = r2 * r2;
       let u = U * (1 - R2 * (dx * dx - dy * dy) / r4);
       let v = -U * (2 * R2 * dx * dy) / r4;
-      u += body.gamma * dy / (2 * Math.PI * r2);
-      v += -body.gamma * dx / (2 * Math.PI * r2);
+      // point vortex (circulation scales with speed, so the flow pattern keeps its shape)
+      const gamma = -75 * U;
+      u += gamma * dy / (2 * Math.PI * r2);
+      v += -gamma * dx / (2 * Math.PI * r2);
       return [u, v];
     }
 
@@ -172,7 +194,9 @@ document.addEventListener('keydown', function(e) {
         for (let i = 0; i < particles.length; i++) {
           const p = particles[i];
           const vel = velocity(p.x, p.y);
-          if (!vel || p.x > W + 10 || p.y < -20 || p.y > H + 20 || p.age > 900) { particles[i] = spawn(false); continue; }
+          // Respawn when a particle leaves the hero, hits the cylinder, or gets
+          // stuck near a stagnation point (age limit allows 3 screen crossings)
+          if (!vel || p.x > W + 10 || p.y < -20 || p.y > H + 20 || p.age > (3 * W) / U) { particles[i] = spawn(false); continue; }
           const nx = p.x + vel[0], ny = p.y + vel[1];
           ctx.strokeStyle = colour(Math.hypot(vel[0], vel[1]));
           ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(nx, ny); ctx.stroke();
